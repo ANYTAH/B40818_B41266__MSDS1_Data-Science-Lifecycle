@@ -1,0 +1,13 @@
+pandas
+numpy
+scipy
+scikit-learn==1.9.1
+statsmodels==0.15.0
+matplotlib
+seaborn
+nltk
+joblib
+streamlit==1.68.0
+nbformat
+nbclient
+ipykernel
