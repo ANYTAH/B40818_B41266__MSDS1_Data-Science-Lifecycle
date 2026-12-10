@@ -4,8 +4,23 @@ import joblib, pandas as pd, streamlit as st
 import b40818_models  # noqa: F401  (needed to unpickle the statistical model)
 
 st.set_page_config(page_title="Exam-risk screen (DEO)", page_icon="📚", layout="wide")
-rec = joblib.load("B40818_B41266_recommended_model.pkl")
-stat = joblib.load("B40818_B41266_Stat_model.pkl")
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+
+rec_path = BASE_DIR / "B40818_B41266_recommended_model.pkl"
+stat_path = BASE_DIR / "B40818_B41266_Stat_model.pkl"
+
+if not rec_path.exists():
+    st.error(f"Missing recommended model: {rec_path}")
+    st.stop()
+
+if not stat_path.exists():
+    st.error(f"Missing statistical model: {stat_path}")
+    st.stop()
+
+rec = joblib.load(rec_path)
+stat = joblib.load(stat_path)
 model, thr, feats = rec["model"], rec["threshold"], rec["features"]
 
 st.title("📚 Exam-risk screening tool – District Education Officer")
